@@ -14,28 +14,42 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
-package org.bonitasoft.connectors.groovy;
+package org.kireibpm.connectors.groovy;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import java.io.InputStream;
 import java.net.URL;
 import java.net.URLClassLoader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.bonitasoft.connectors.groovy.GroovyScriptConnector;
-import org.bonitasoft.engine.api.APIAccessor;
-import org.bonitasoft.engine.api.IdentityAPI;
-import org.bonitasoft.engine.connector.ConnectorException;
-import org.bonitasoft.engine.connector.ConnectorValidationException;
-import org.bonitasoft.engine.expression.ExpressionConstants;
+import org.kireibpm.engine.api.APIAccessor;
+import org.kireibpm.engine.api.IdentityAPI;
+import org.kireibpm.engine.connector.ConnectorException;
+import org.kireibpm.engine.connector.ConnectorValidationException;
+import org.kireibpm.engine.expression.ExpressionConstants;
 import org.junit.Test;
 
 public class GroovyScriptConnectorTest {
+
+    @Test
+    public void implementation_descriptor_should_reference_kirei_connector_and_definition() throws Exception {
+        try (InputStream descriptor = getClass().getResourceAsStream("/kireibpm-scripting-groovy-script.impl")) {
+            assertThat(descriptor).isNotNull();
+            String xml = new String(descriptor.readAllBytes(), StandardCharsets.UTF_8);
+            assertThat(xml)
+                    .contains("<definitionId>kireibpm-scripting-groovy-script</definitionId>")
+                    .contains("<implementationId>kireibpm-scripting-groovy-script-impl</implementationId>")
+                    .contains("<implementationClassname>" + GroovyScriptConnector.class.getName()
+                            + "</implementationClassname>");
+        }
+    }
 
     private GroovyScriptConnector buildConnector(final String script) {
         return buildConnector(script, null);

@@ -12,7 +12,7 @@
             <outputDirectory/>
             <directory>target/classes</directory>
             <includes>
-                <include>scripting-groovy-script.impl</include>
+                <include>kireibpm-scripting-groovy-script.impl</include>
                 <include>classpath</include>
             </includes>
         </fileSet>

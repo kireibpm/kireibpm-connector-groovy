@@ -3,7 +3,7 @@
     xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.bonitasoft.connectors</groupId>
+    <groupId>org.kireibpm.connectors</groupId>
     <artifactId>bonita-connector-groovy</artifactId>
     <version>1.1.5-SNAPSHOT</version>
 
@@ -30,20 +30,20 @@
 
     <properties>
         <!-- Maven -->
-        <java.version>11</java.version>
+        <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.build.timestamp.format>yyyy.MM.dd-hh.mm</maven.build.timestamp.format>
 
         <!--Groovy Connector -->
-        <groovy.def.id>scripting-groovy-script</groovy.def.id>
+        <groovy.def.id>kireibpm-scripting-groovy-script</groovy.def.id>
         <groovy.def.version>1.0.1</groovy.def.version>
         <groovy.impl.id>${groovy.def.id}-impl</groovy.impl.id>
         <groovy.impl.version>${project.version}</groovy.impl.version>
-        <groovy.main-class>org.bonitasoft.connectors.groovy.GroovyScriptConnector</groovy.main-class>
+        <groovy.main-class>org.kireibpm.connectors.groovy.GroovyScriptConnector</groovy.main-class>
 
         <!-- Bonita -->
-        <bonita.engine.version>7.14.0</bonita.engine.version>
+        <bonita.engine.version>10.1.0</bonita.engine.version>
 
         <!-- Test -->
         <mockito.version>5.13.0</mockito.version>
@@ -73,7 +73,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.bonitasoft.runtime</groupId>
+                <groupId>org.kireibpm.runtime</groupId>
                 <artifactId>bonita-runtime-bom</artifactId>
                 <version>${bonita.engine.version}</version>
                 <type>pom</type>
@@ -86,7 +86,8 @@
         <!-- Bonita -->
         <dependency>
             <artifactId>bonita-common</artifactId>
-            <groupId>org.bonitasoft.engine</groupId>
+            <groupId>org.kireibpm.engine</groupId>
+            <version>${bonita.engine.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -101,6 +102,7 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>

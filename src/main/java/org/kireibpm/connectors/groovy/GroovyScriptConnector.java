@@ -14,16 +14,16 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
-package org.bonitasoft.connectors.groovy;
+package org.kireibpm.connectors.groovy;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.bonitasoft.engine.connector.AbstractConnector;
-import org.bonitasoft.engine.connector.ConnectorException;
-import org.bonitasoft.engine.connector.ConnectorValidationException;
-import org.bonitasoft.engine.expression.ExpressionConstants;
+import org.kireibpm.engine.connector.AbstractConnector;
+import org.kireibpm.engine.connector.ConnectorException;
+import org.kireibpm.engine.connector.ConnectorValidationException;
+import org.kireibpm.engine.expression.ExpressionConstants;
 
 import groovy.lang.Binding;
 import groovy.lang.GroovyRuntimeException;

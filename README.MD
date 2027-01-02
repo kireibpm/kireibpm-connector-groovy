@@ -8,6 +8,11 @@
 
 ## Build
 
+This connector targets KireiBPM Engine 10.1.0 and Java 17. Its definition ID
+is `kireibpm-scripting-groovy-script`, and its implementation ID is
+`kireibpm-scripting-groovy-script-impl`. Projects using the legacy
+`scripting-groovy-script` IDs need their references migrated before use.
+
 __Clone__ or __fork__ this repository, then at the root of the project run:
 
 `./mvnw`
